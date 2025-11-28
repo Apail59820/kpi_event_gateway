@@ -1,9 +1,12 @@
 import { kafkaClient } from "../config/kafka.js";
 import { config } from "../config/env.js";
+import { Partitioners } from "kafkajs";
 import type { KpiEvent } from "../types/event.js";
 
 export class KafkaService {
-  private producer = kafkaClient.producer();
+  private producer = kafkaClient.producer({
+    createPartitioner: Partitioners.LegacyPartitioner,
+  });
 
   async connect(): Promise<void> {
     await this.producer.connect();
