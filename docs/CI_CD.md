@@ -15,7 +15,7 @@ Le pipeline GitLab se compose de 4 stages :
 1. **lint** - Vérifie le code avec ESLint et TypeScript
 2. **test** - Exécute les tests unitaires
 3. **build** - Construit l'image Docker et la pousse vers Artifact Registry
-4. **deploy** - Déploie sur Cloud Run (staging ou production)
+4. **deploy** - Déploie sur Cloud Run (production)
 
 ## Variables d'environnement requises
 
@@ -32,8 +32,7 @@ Configurez les variables suivantes dans GitLab CI/CD (Settings > CI/CD > Variabl
 
 ### Variables d'application
 
-- `CORS_ORIGIN` - Origine CORS pour la production
-- `CORS_ORIGIN_STAGING` - Origine CORS pour le staging
+- `CORS_ORIGIN` - Origine CORS
 
 ### Secrets GCP
 
@@ -109,22 +108,20 @@ echo -n "your-kafka-topic" | gcloud secrets create KAFKA_TOPIC --data-file=-
 
 ## Déploiements
 
-- **Staging** : Déploiement automatique sur la branche `develop`
 - **Production** : Déploiement automatique sur la branche `main`
 
 ## Configuration Cloud Run
 
 - **Port** : 8080
-- **Mémoire** : 512Mi (staging: 512Mi, production: 512Mi)
+- **Mémoire** : 512Mi
 - **CPU** : 1 vCPU
 - **Instances min** : 0 (scale-to-zero activé)
-- **Instances max** : 5 (staging), 10 (production)
+- **Instances max** : 10
 - **Timeout** : 300 secondes
 - **Concurrence** : 80 requêtes par instance
 
-## URLs de déploiement
+## URL de déploiement
 
-Les URLs suivent le format :
-- Production: `https://$GCP_SERVICE_NAME-$GCP_PROJECT_NUMBER.$GCP_REGION.run.app`
-- Staging: `https://$GCP_SERVICE_NAME-staging-$GCP_PROJECT_NUMBER.$GCP_REGION.run.app`
+L'URL suit le format :
+`https://$GCP_SERVICE_NAME-$GCP_PROJECT_NUMBER.$GCP_REGION.run.app`
 

@@ -149,7 +149,6 @@ Pour plus de détails sur la configuration CI/CD, consultez [docs/CI_CD.md](docs
 
 ### Déploiement
 
-- **Staging** : Déploiement automatique sur la branche `develop`
 - **Production** : Déploiement automatique sur la branche `main`
 
 ### Build Docker local
