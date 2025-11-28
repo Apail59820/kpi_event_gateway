@@ -4,7 +4,8 @@ import express from "express";
 import eventsRouter from "../../routes/events.route.js";
 import { errorMiddleware } from "../../middlewares/error.middleware.js";
 
-const mockSendEvent = vi.fn();
+const mockSendEvent = vi.hoisted(() => vi.fn());
+
 vi.mock("../../services/kafka.service.js", () => ({
   kafkaService: {
     sendEvent: mockSendEvent,
