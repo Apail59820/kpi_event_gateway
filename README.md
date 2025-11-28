@@ -140,3 +140,22 @@ Le projet suit une architecture en couches :
 ## Tests
 
 Les tests utilisent Vitest et Supertest pour les tests d'intégration.
+
+## CI/CD
+
+Le projet utilise GitLab CI/CD pour automatiser les tests, le build et le déploiement sur Google Cloud Run via Artifact Registry.
+
+Pour plus de détails sur la configuration CI/CD, consultez [docs/CI_CD.md](docs/CI_CD.md).
+
+### Déploiement
+
+- **Production** : Déploiement automatique sur la branche `main`
+
+### Build Docker local
+
+Pour construire l'image Docker localement :
+
+```bash
+docker build -t kpi-event-gateway .
+docker run -p 8080:8080 --env-file .env kpi-event-gateway
+```
