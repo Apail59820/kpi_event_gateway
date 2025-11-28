@@ -76,6 +76,7 @@ deploy:
     - gcloud auth configure-docker $GCP_REGION-docker.pkg.dev --quiet
   script:
     - |
+      ENV_VARS="PORT=8080,CORS_ORIGIN=${CORS_ORIGIN}"
       gcloud run deploy $GCP_SERVICE_NAME \
         --image=$IMAGE_TAG \
         --region=$GCP_REGION \
@@ -88,7 +89,7 @@ deploy:
         --max-instances=10 \
         --timeout=300 \
         --concurrency=80 \
-        --update-env-vars="PORT=8080,CORS_ORIGIN=${CORS_ORIGIN}" \
+        --update-env-vars="$ENV_VARS" \
         --set-secrets="KAFKA_BROKER=KAFKA_BROKER:latest" \
         --set-secrets="KAFKA_USERNAME=KAFKA_USERNAME:latest" \
         --set-secrets="KAFKA_PASSWORD=KAFKA_PASSWORD:latest" \
