@@ -88,8 +88,7 @@ deploy:
         --max-instances=10 \
         --timeout=300 \
         --concurrency=80 \
-        --set-env-vars="PORT=8080" \
-        --set-env-vars="CORS_ORIGIN=${CORS_ORIGIN}" \
+        --update-env-vars="PORT=8080,CORS_ORIGIN=${CORS_ORIGIN}" \
         --set-secrets="KAFKA_BROKER=KAFKA_BROKER:latest" \
         --set-secrets="KAFKA_USERNAME=KAFKA_USERNAME:latest" \
         --set-secrets="KAFKA_PASSWORD=KAFKA_PASSWORD:latest" \
