@@ -5,7 +5,7 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
-app.post("/events", (req, res) => {
+app.post("/events", (_req, res) => {
   res.send("Hello World");
 });
 
