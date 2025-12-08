@@ -90,13 +90,12 @@ deploy:
         --timeout=300 \
         --concurrency=80 \
         --update-env-vars="$ENV_VARS" \
-        --set-secrets="KAFKA_BROKER=KAFKA_BROKER:latest" \
-        --set-secrets="KAFKA_USERNAME=KAFKA_USERNAME:latest" \
-        --set-secrets="KAFKA_PASSWORD=KAFKA_PASSWORD:latest" \
-        --set-secrets="KAFKA_TOPIC=KAFKA_TOPIC:latest"
+        --set-secrets="KAFKA_BROKER=fabric_kafka_broker:latest" \
+        --set-secrets="KAFKA_USERNAME=fabric_kafka_username:latest" \
+        --set-secrets="KAFKA_PASSWORD=fabric_kafka_password:latest" \
+        --set-secrets="KAFKA_TOPIC=fabric_kafka_topic:latest"
   only:
     - main
   environment:
     name: production
     url: https://$GCP_SERVICE_NAME-$GCP_PROJECT_NUMBER.$GCP_REGION.run.app
-
