@@ -76,7 +76,7 @@ deploy:
     - gcloud auth configure-docker $GCP_REGION-docker.pkg.dev --quiet
   script:
     - |
-      ENV_VARS="PORT=8080,CORS_ORIGIN=${CORS_ORIGIN}"
+      ENV_VARS="CORS_ORIGIN=${CORS_ORIGIN}"
       gcloud run deploy $GCP_SERVICE_NAME \
         --image=$IMAGE_TAG \
         --region=$GCP_REGION \
