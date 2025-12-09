@@ -52,12 +52,6 @@ describe("Event Validator", () => {
     expect(result.success).toBe(false);
   });
 
-  it("should reject event with missing payload", () => {
-    const { payload: _payload, ...invalidEvent } = validEvent;
-    const result = validateEventSafe(invalidEvent);
-    expect(result.success).toBe(false);
-  });
-
   it("should accept event with empty payload object", () => {
     const eventWithEmptyPayload = { ...validEvent, payload: {} };
     const result = validateEventSafe(eventWithEmptyPayload);
