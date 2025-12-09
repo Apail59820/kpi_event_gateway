@@ -14,6 +14,8 @@ const limiter = rateLimit({
   message: "Too many requests from this IP, please try again later.",
 });
 
+app.set('trust proxy', 'loopback, linklocal, uniquelocal')
+
 app.use(cors({ origin: config.corsOrigin }));
 app.use(express.json());
 app.use(limiter);
