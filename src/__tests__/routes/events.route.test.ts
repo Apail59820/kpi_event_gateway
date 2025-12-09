@@ -61,18 +61,6 @@ describe("POST /events", () => {
     expect(mockSendEvent).not.toHaveBeenCalled();
   });
 
-  it("should reject event with missing payload", async () => {
-    const { payload: _payload, ...invalidEventWithoutPayload } = validEvent;
-
-    const response = await request(app)
-      .post("/events")
-      .send(invalidEventWithoutPayload)
-      .expect(400);
-
-    expect(response.body).toHaveProperty("error", "Validation failed");
-    expect(mockSendEvent).not.toHaveBeenCalled();
-  });
-
   it("should handle Kafka errors", async () => {
     mockSendEvent.mockRejectedValue(new Error("Kafka connection failed"));
 

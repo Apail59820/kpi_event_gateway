@@ -1,13 +1,11 @@
 import { z } from "zod";
 import type { KpiEvent } from "../types/event.js";
 
-const eventPayloadSchema = z.record(z.string(), z.unknown());
-
 const kpiEventSchema = z.object({
   app: z.string().min(1, "app is required"),
   env: z.string().min(1, "env is required"),
   type: z.string().min(1, "type is required"),
-  payload: eventPayloadSchema,
+  payload: z.any(),
   timestamp: z.string().min(1, "timestamp is required"),
 });
 
